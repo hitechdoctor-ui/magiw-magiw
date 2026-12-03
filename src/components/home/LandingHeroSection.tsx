@@ -149,7 +149,7 @@ export function LandingHeroSection({ scrollProgress }: LandingHeroSectionProps) 
                           muted
                           autoPlay
                           loop
-                          poster="/landing-ref/90d688b4a4ed4c3b82874021945dc4f9.thumbnail.0000000000.jpg"
+                          poster="/landing-ref/hero-banner-poster.webp"
                           aria-label="slide-show-banner-video"
                         >
                           <source src={HERO_VIDEO} type="video/mp4" />
