@@ -211,3 +211,10 @@ html.lookbook-active body {
     animation: none;
   }
 }
+
+/* Photo protection: no long-press "Save image" (iOS), no drag, no selection. */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}

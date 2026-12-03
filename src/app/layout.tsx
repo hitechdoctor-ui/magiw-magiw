@@ -1,4 +1,5 @@
 import { AppProviders } from "@/components/providers/AppProviders";
+import { ImageProtection } from "@/components/security/ImageProtection";
 import { SITE } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { EB_Garamond, Manrope } from "next/font/google";
@@ -106,6 +107,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-neutral-950 font-sans text-neutral-950 antialiased">
         <AppProviders>{children}</AppProviders>
+        <ImageProtection />
       </body>
     </html>
   );
