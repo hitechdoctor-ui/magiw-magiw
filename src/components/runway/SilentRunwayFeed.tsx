@@ -1,5 +1,6 @@
 "use client";
 
+import { availableSizes } from "@/lib/product/sizes";
 import { useCart } from "@/components/cart/CartProvider";
 import { RunwayQuickCartSheet } from "@/components/runway/RunwayQuickCartSheet";
 import { SilentRunwayHeader } from "@/components/runway/SilentRunwayHeader";
@@ -89,9 +90,10 @@ export function SilentRunwayFeed({
   );
 
   const handleQuickCart = useCallback((product: ProductDetail) => {
-    if (product.stock === 0) return;
+    const purchasable = availableSizes(product);
+    if (purchasable.length === 0) return;
     if (product.sizes.length === 1) {
-      addToCart(product, product.sizes[0]!);
+      addToCart(product, purchasable[0]!);
       return;
     }
     setCartSheetProduct(product);

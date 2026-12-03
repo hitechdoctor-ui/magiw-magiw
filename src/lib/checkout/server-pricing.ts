@@ -8,6 +8,7 @@ import {
 } from "@/lib/checkout/pricing-rules";
 import type { CheckoutDraft } from "@/lib/checkout/types";
 import { getProductByIdAsync } from "@/lib/data/products-server";
+import { isSizeAvailable } from "@/lib/product/sizes";
 import { findDiscountPercentByCode } from "@/lib/subscribers/store";
 
 const MAX_LINES = 50;
@@ -42,6 +43,7 @@ export type PricingError =
   | "empty_cart"
   | "too_many_items"
   | "unknown_product"
+  | "size_unavailable"
   | "mixed_currency";
 
 function cleanString(value: unknown, max: number): string {
@@ -95,6 +97,9 @@ export async function priceCheckout(
 
     const product = await getProductByIdAsync(slug);
     if (!product) return { ok: false, error: "unknown_product" };
+    if (!isSizeAvailable(product, size)) {
+      return { ok: false, error: "size_unavailable" };
+    }
 
     const lineCurrency = product.currency || "EUR";
     if (currency && currency !== lineCurrency) {

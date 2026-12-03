@@ -1,5 +1,6 @@
 "use client";
 
+import { isSizeAvailable, SOLD_OUT_SIZE_CLASSES } from "@/lib/product/sizes";
 import { useCart } from "@/components/cart/CartProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ProductGallery } from "@/components/product/ProductGallery";
@@ -124,11 +125,13 @@ export function StyleWithLookSection({
                   <button
                     key={size}
                     type="button"
+                    disabled={!isSizeAvailable(piece, size)}
+                    aria-label={isSizeAvailable(piece, size) ? size : `${size} · sold out`}
                     onClick={() => {
                       setSizes((prev) => ({ ...prev, [piece.slug]: size }));
                       setBundleError(false);
                     }}
-                    className={`min-w-12 border px-4 py-2 text-sm transition ${
+                    className={`${SOLD_OUT_SIZE_CLASSES} min-w-12 border px-4 py-2 text-sm transition ${
                       sizes[piece.slug] === size
                         ? "border-neutral-950 bg-neutral-950 text-white"
                         : "border-stone-300 bg-[#faf8f5] text-neutral-700 hover:border-neutral-500"

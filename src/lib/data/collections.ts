@@ -16,6 +16,7 @@ export const COLLECTIONS: Record<CollectionKey, CollectionDefinition> = {
     description:
       "Runway-inspired looks · layered sets · limited drops από τη σειρά Angel Inspiration.",
     productSlugs: [
+      "modern-utility-elegance-set",
       "demo-denim-jeans",
       "demo-denim-shirt",
       "november-tulle-set",

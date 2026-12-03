@@ -1,5 +1,6 @@
 "use client";
 
+import { isSizeAvailable, SOLD_OUT_SIZE_CLASSES } from "@/lib/product/sizes";
 import type { FeedPost } from "@/lib/types/database";
 import { formatPrice } from "@/lib/utils/format";
 import Image from "next/image";
@@ -127,11 +128,13 @@ export function ProductModal({ post, onClose, onAddToCart }: ProductModalProps) 
                 <button
                   key={size}
                   type="button"
+                  disabled={!isSizeAvailable(product, size)}
+                  aria-label={isSizeAvailable(product, size) ? size : `${size} · sold out`}
                   onClick={() => {
                     setSelectedSize(size);
                     setSizeError(false);
                   }}
-                  className={`min-w-12 rounded-full border px-4 py-2 text-sm transition ${
+                  className={`${SOLD_OUT_SIZE_CLASSES} min-w-12 rounded-full border px-4 py-2 text-sm transition ${
                     selectedSize === size
                       ? "border-neutral-950 bg-neutral-950 text-white"
                       : "border-neutral-200 text-neutral-700 hover:border-neutral-400"

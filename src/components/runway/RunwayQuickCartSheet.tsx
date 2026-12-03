@@ -1,5 +1,6 @@
 "use client";
 
+import { isSizeAvailable } from "@/lib/product/sizes";
 import type { ProductDetail } from "@/lib/types/database";
 import { formatPricePrecise } from "@/lib/utils/format";
 
@@ -42,9 +43,9 @@ export function RunwayQuickCartSheet({
             <button
               key={size}
               type="button"
-              disabled={product.stock === 0}
+              disabled={!isSizeAvailable(product, size)}
               onClick={() => onSelect(size)}
-              className="min-w-14 border border-white/25 px-5 py-2.5 text-sm text-white transition hover:border-white hover:bg-white/10 disabled:opacity-40"
+              className="min-w-14 border border-white/25 px-5 py-2.5 text-sm text-white transition hover:border-white hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35 disabled:line-through"
             >
               {size}
             </button>

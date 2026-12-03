@@ -459,7 +459,79 @@ export const demoDenimShirt: ProductDetail = {
   ],
 };
 
+const MUE_DIR = "/images/products/modern-utility-elegance-set";
+
+export const modernUtilityEleganceSet: ProductDetail = {
+  id: "f7000000-0000-0000-0000-000000000008",
+  name: "MODERN UTILITY ELEGANCE",
+  slug: "modern-utility-elegance-set",
+  sku: "MM-MUE001",
+  description:
+    "Μπεζ σετ Evelina Collection: γιλέκο με structured γραμμή, όρθιο γιακά και ιδιαίτερες λεπτομέρειες, μαζί με wide-leg παντελόνα με πιέτες σε εκλεπτυσμένη μονοχρωμία. Tailored attitude, effortless luxury.",
+  price_cents: 15000,
+  currency: "EUR",
+  sizes: ["S", "M", "L"],
+  soldOutSizes: ["M", "L"],
+  stock: 1,
+  is_active: true,
+  pageLayout: "editorial",
+  statusLabel: "Evelina Collection · November 2026",
+  showVirtualTryOn: true,
+  tryOnCategory: "dresses",
+  garmentDescription:
+    "two-piece beige monochrome set: sleeveless utility vest with structured shoulders, stand-up buttoned collar, flap chest pockets, drawstring cinched waist and front zip, worn with matching high-waisted pleated wide-leg trousers full length to the floor, preserve full trouser length from reference image",
+  editorial: {
+    collectionLine: "Evelina",
+    seasonLabel: "Nov 2026",
+    slides: [
+      { image: `${MUE_DIR}/01-front.jpg`, caption: "Modern utility · full look" },
+      { image: `${MUE_DIR}/02-side.jpg`, caption: "Wide-leg silhouette" },
+      { image: `${MUE_DIR}/03-back.jpg`, caption: "Back view · cinched waist" },
+      { image: `${MUE_DIR}/04-open-vest.jpg`, caption: "Open vest · zip detail" },
+      { image: `${MUE_DIR}/05-low-angle.jpg`, caption: "Structured line" },
+      { image: `${MUE_DIR}/06-pocket.jpg`, caption: "Flap pocket detail" },
+      { image: `${MUE_DIR}/07-collar.jpg`, caption: "Όρθιος γιακάς" },
+      { image: `${MUE_DIR}/08-waistband.jpg`, caption: "Πιέτες & ζώνη" },
+      { image: `${MUE_DIR}/09-story.jpg`, caption: "Tailored attitude, effortless luxury" },
+    ],
+  },
+  images: [
+    `${MUE_DIR}/01-front.jpg`,
+    `${MUE_DIR}/02-side.jpg`,
+    `${MUE_DIR}/03-back.jpg`,
+    `${MUE_DIR}/04-open-vest.jpg`,
+    `${MUE_DIR}/05-low-angle.jpg`,
+    `${MUE_DIR}/06-pocket.jpg`,
+    `${MUE_DIR}/07-collar.jpg`,
+    `${MUE_DIR}/08-waistband.jpg`,
+    `${MUE_DIR}/09-story.jpg`,
+  ],
+  sizeGuide: {
+    rows: [
+      { size: "S", bust: "84", waist: "64", hips: "90" },
+      { size: "M", bust: "88", waist: "68", hips: "94" },
+      { size: "L", bust: "92", waist: "72", hips: "98" },
+    ],
+    customFitNote:
+      "Διαθέσιμο αυτή τη στιγμή σε Small. Για M ή L κατόπιν παραγγελίας, επικοινωνήστε με το ατελιέ.",
+  },
+  sections: [
+    {
+      id: "pieces",
+      title: "Περιγραφή & Κομμάτια",
+      content:
+        "ΓΙΛΕΚΟ ΜΕ STRUCTURED ΓΡΑΜΜΗ, ΟΡΘΙΟ ΓΙΑΚΑ ΚΑΙ ΙΔΙΑΙΤΕΡΕΣ ΛΕΠΤΟΜΕΡΕΙΕΣ.\n\nWIDE-LEG ΠΑΝΤΕΛΟΝΑ ΜΕ ΠΙΕΤΕΣ ΣΕ ΕΚΛΕΠΤΥΣΜΕΝΗ ΜΟΝΟΧΡΩΜΙΑ.",
+    },
+    {
+      id: "style",
+      title: "Σλόγκαν / Στυλ",
+      content: "\"MODERN UTILITY ELEGANCE\" · TAILORED ATTITUDE, EFFORTLESS LUXURY.",
+    },
+  ],
+};
+
 export const FEATURED_PRODUCTS: ProductDetail[] = [
+  modernUtilityEleganceSet,
   demoDenimJeans,
   demoDenimShirt,
   novemberTulleSet,

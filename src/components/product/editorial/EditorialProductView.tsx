@@ -1,5 +1,6 @@
 "use client";
 
+import { isSizeAvailable, SOLD_OUT_SIZE_CLASSES } from "@/lib/product/sizes";
 import { useCart } from "@/components/cart/CartProvider";
 import { ProductAccordion } from "@/components/product/ProductAccordion";
 import { SizeGuideModal } from "@/components/product/SizeGuideModal";
@@ -109,11 +110,13 @@ export function EditorialProductView({ product }: EditorialProductViewProps) {
                 <button
                   key={size}
                   type="button"
+                  disabled={!isSizeAvailable(product, size)}
+                  aria-label={isSizeAvailable(product, size) ? size : `${size} · sold out`}
                   onClick={() => {
                     setSelectedSize(size);
                     setSizeError(false);
                   }}
-                  className={`min-w-14 border px-5 py-2.5 text-sm transition ${
+                  className={`${SOLD_OUT_SIZE_CLASSES} min-w-14 border px-5 py-2.5 text-sm transition ${
                     selectedSize === size
                       ? "border-[#c9a962] bg-[#c9a962] text-black"
                       : "border-white/20 bg-transparent text-neutral-200 hover:border-white/50"

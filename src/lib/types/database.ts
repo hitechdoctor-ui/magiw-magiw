@@ -11,6 +11,8 @@ export type Product = {
   price_cents: number;
   currency: string;
   sizes: string[];
+  /** Sizes shown in the size list but not purchasable right now (sold out). */
+  soldOutSizes?: string[];
   colors?: string[];
   /** Per-color hero image URLs (AI / admin catalog) */
   colorImages?: Record<string, string>;
