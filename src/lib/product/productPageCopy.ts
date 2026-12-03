@@ -36,6 +36,15 @@ export type ProductPageCopy = {
   pairsWithTitle: string;
   pairsWithText: (name: string) => string;
   imageAlt: (name: string, index: number) => string;
+  zoom: {
+    open: (index: number) => string;
+    close: string;
+    previous: string;
+    next: string;
+    zoomIn: string;
+    zoomOut: string;
+    hint: string;
+  };
 };
 
 export const PRODUCT_PAGE_COPY: Record<Locale, ProductPageCopy> = {
@@ -88,6 +97,15 @@ export const PRODUCT_PAGE_COPY: Record<Locale, ProductPageCopy> = {
     pairsWithTitle: "Ολοκλήρωσε το look",
     pairsWithText: (name) => `Ταιριάζει τέλεια με το ${name}, για ένα ολοκληρωμένο σύνολο.`,
     imageAlt: (name, index) => `${name} — φωτογραφία ${index + 1}`,
+    zoom: {
+      open: (index) => `Μεγέθυνση φωτογραφίας ${index + 1}`,
+      close: "Κλείσιμο",
+      previous: "Προηγούμενη φωτογραφία",
+      next: "Επόμενη φωτογραφία",
+      zoomIn: "Μεγέθυνση",
+      zoomOut: "Σμίκρυνση",
+      hint: "Πάτα στη φωτογραφία για zoom",
+    },
   },
   en: {
     tabs: { overview: "Overview", description: "Description", specifications: "Specifications" },
@@ -138,5 +156,14 @@ export const PRODUCT_PAGE_COPY: Record<Locale, ProductPageCopy> = {
     pairsWithTitle: "Complete the look",
     pairsWithText: (name) => `Pairs perfectly with ${name} for a complete outfit.`,
     imageAlt: (name, index) => `${name} — photo ${index + 1}`,
+    zoom: {
+      open: (index) => `Zoom photo ${index + 1}`,
+      close: "Close",
+      previous: "Previous photo",
+      next: "Next photo",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      hint: "Tap the photo to zoom",
+    },
   },
 };

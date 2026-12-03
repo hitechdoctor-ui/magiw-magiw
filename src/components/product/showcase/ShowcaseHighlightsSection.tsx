@@ -10,7 +10,8 @@ import { useMemo, useRef } from "react";
 
 /** Scroll length of each highlight while the section is pinned (as in the reference: 75% of the viewport). */
 const VH_PER_ITEM = 75;
-const LINE_COLOR = "#c3ec52";
+/** Brand champagne gold (matches the gold accents used across the site). */
+const LINE_COLOR = "#d6b77a";
 /** Half-width of the centre photo and the gap to the side boxes, as CSS lengths. */
 const HALF_CENTER = "min(15vw, 13.5rem)";
 const SIDE_GAP = "7vw";
@@ -164,7 +165,7 @@ export function ShowcaseHighlightsSection({ product, partner, image }: ShowcaseH
       className="pointer-events-none absolute left-1/2 top-1/2 h-[80%] w-[70%] -translate-x-1/2 -translate-y-1/2"
       style={{
         background:
-          "radial-gradient(ellipse at center, rgba(130,200,40,.85) 0%, rgba(80,140,20,.45) 35%, transparent 66%)",
+          "radial-gradient(ellipse at center, rgba(201,169,98,.55) 0%, rgba(140,110,60,.28) 35%, transparent 66%)",
         filter: "blur(40px)",
       }}
     />

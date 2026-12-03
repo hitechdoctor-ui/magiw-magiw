@@ -492,7 +492,6 @@ export const modernUtilityEleganceSet: ProductDetail = {
       { image: `${MUE_DIR}/06-pocket.jpg`, caption: "Flap pocket detail" },
       { image: `${MUE_DIR}/07-collar.jpg`, caption: "Όρθιος γιακάς" },
       { image: `${MUE_DIR}/08-waistband.jpg`, caption: "Πιέτες & ζώνη" },
-      { image: `${MUE_DIR}/09-story.jpg`, caption: "Tailored attitude, effortless luxury" },
     ],
   },
   images: [
@@ -504,7 +503,6 @@ export const modernUtilityEleganceSet: ProductDetail = {
     `${MUE_DIR}/06-pocket.jpg`,
     `${MUE_DIR}/07-collar.jpg`,
     `${MUE_DIR}/08-waistband.jpg`,
-    `${MUE_DIR}/09-story.jpg`,
   ],
   sizeGuide: {
     rows: [

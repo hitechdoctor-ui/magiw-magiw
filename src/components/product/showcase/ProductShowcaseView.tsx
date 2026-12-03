@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { ProductImageLightbox } from "@/components/product/ProductImageLightbox";
 import { SizeGuideModal } from "@/components/product/SizeGuideModal";
 import { StyleWithLookSection } from "@/components/product/StyleWithLookSection";
 import { VirtualTryOnCta } from "@/components/product/VirtualTryOnCta";
@@ -95,6 +96,7 @@ export function ProductShowcaseView({
   const [selectedColor, setSelectedColor] = useState("");
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [tryOnOpen, setTryOnOpen] = useState(false);
+  const [zoomIndex, setZoomIndex] = useState<number | null>(null);
   const { active, pastOverview } = useActiveTab();
 
   const heroImage = useMemo(
@@ -103,14 +105,23 @@ export function ProductShowcaseView({
   );
   const sideImages = product.images.filter((image, index) => index > 0 && image !== heroImage);
   const detailImage = product.images[1] ?? product.images[0];
+  const galleryImages = [heroImage, ...sideImages];
+  const zoomButtonClass =
+    "absolute inset-0 block cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-neutral-900";
 
   return (
     <div className={`bg-white ${hasTryOn ? "pb-20 lg:pb-0" : ""}`}>
       <section id="product-overview" className="relative scroll-mt-16 bg-[#f1f1f1]">
         {/* Mobile: swipe gallery */}
         <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto md:hidden">
-          {[heroImage, ...sideImages].map((image, index) => (
+          {galleryImages.map((image, index) => (
             <div key={`${image}-${index}`} className="relative aspect-[4/5] w-[86vw] shrink-0 snap-center bg-[#e9e9e9]">
+              <button
+                type="button"
+                onClick={() => setZoomIndex(index)}
+                aria-label={copy.zoom.open(index)}
+                className={zoomButtonClass}
+              >
               <Image
                 src={image}
                 alt={copy.imageAlt(product.name, index)}
@@ -119,6 +130,7 @@ export function ProductShowcaseView({
                 sizes="86vw"
                 className="object-cover object-top"
               />
+              </button>
             </div>
           ))}
         </div>
@@ -132,7 +144,12 @@ export function ProductShowcaseView({
         >
           <div className="relative z-10 hidden md:block">
             <div className="sticky top-16 h-[calc(100dvh-4rem)]">
-              <div className="absolute inset-0 overflow-hidden bg-[#e9e9e9]">
+              <button
+                type="button"
+                onClick={() => setZoomIndex(0)}
+                aria-label={copy.zoom.open(0)}
+                className={`${zoomButtonClass} overflow-hidden bg-[#e9e9e9]`}
+              >
                 <Image
                   key={heroImage}
                   src={heroImage}
@@ -142,7 +159,7 @@ export function ProductShowcaseView({
                   sizes="(max-width: 1024px) 60vw, 34vw"
                   className="object-cover object-top"
                 />
-              </div>
+              </button>
               <TabPill active={active} className="absolute bottom-6 left-6 whitespace-nowrap" />
             </div>
           </div>
@@ -151,6 +168,12 @@ export function ProductShowcaseView({
             <div className="hidden flex-col gap-px border-l border-white lg:flex">
               {sideImages.map((image, index) => (
                 <div key={`${image}-${index}`} className="relative h-[calc((100dvh-4rem)*0.62)] bg-[#e9e9e9]">
+                  <button
+                    type="button"
+                    onClick={() => setZoomIndex(index + 1)}
+                    aria-label={copy.zoom.open(index + 1)}
+                    className={zoomButtonClass}
+                  >
                   <Image
                     src={image}
                     alt={copy.imageAlt(product.name, index + 1)}
@@ -158,6 +181,7 @@ export function ProductShowcaseView({
                     sizes="34vw"
                     className="object-cover object-top"
                   />
+                  </button>
                 </div>
               ))}
             </div>
@@ -206,6 +230,17 @@ export function ProductShowcaseView({
             }
           }
           onClose={() => setSizeGuideOpen(false)}
+        />
+      )}
+
+      {zoomIndex !== null && (
+        <ProductImageLightbox
+          images={galleryImages}
+          index={zoomIndex}
+          onIndexChange={setZoomIndex}
+          onClose={() => setZoomIndex(null)}
+          altFor={(index) => copy.imageAlt(product.name, index)}
+          copy={copy.zoom}
         />
       )}
 
